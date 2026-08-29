@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IR Class Lesson Plan Tool - 8th Std English SL Part-1 (Strict 2 Pages)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap');
+
+  :root{
+    --primary:#1f4b7a;
+    --primary-dark:#143354;
+    --accent:#c98a2c;
+    --bg:#f4efe6;
+    --card:#ffffff;
+    --border:#c9b79a;
+    --text:#2b2117;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:'Noto Sans',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    margin:0;
+    padding:20px;
+    padding-bottom: 40px;
+  }
+  h1,h2,h3{font-family:'Noto Sans',sans-serif;}
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--primary);
+    color:#fff;
+    padding:14px 20px;
+    border-radius:10px;
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    margin-bottom:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,.2);
+  }
+  .toolbar h1{font-size:18px; margin:0; margin-right:auto;}
+  button{
+    font-family:inherit;
+    cursor:pointer;
+    border:none;
+    border-radius:6px;
+    padding:9px 16px;
+    font-size:14px;
+    font-weight:600;
+    transition:.15s;
+  }
+  .btn-accent{background:var(--accent); color:#3a2600;}
+  .btn-accent:hover{filter:brightness(1.08);}
+  .btn-light{background:#fff; color:var(--primary);}
+  .btn-light:hover{background:#f0e6d6;}
+  .btn-danger{background:#a33232; color:#fff;}
+  .btn-danger:hover{background:#8a2727;}
+  .btn-outline{background:transparent; border:1px solid #fff; color:#fff;}
+  .btn-outline:hover{background:rgba(255,255,255,.15);}
+
+  .school-info{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 22px;
+    margin-bottom:24px;
+    box-shadow:0 2px 6px rgba(0,0,0,.05);
+  }
+  .school-info h2{margin-top:0; color:var(--primary); font-size:19px; border-bottom:2px solid var(--accent); padding-bottom:8px;}
+  .info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:14px;
+  }
+  .field{display:flex; flex-direction:column; gap:4px;}
+  .field label{font-size:13px; font-weight:600; color:var(--primary-dark);}
+  .field input, .field select, textarea{
+    font-family:inherit;
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:8px 10px;
+    font-size:14px;
+    background:#fffdf9;
+    color:var(--text);
+    width:100%;
+  }
+  .field input:focus, textarea:focus{outline:2px solid var(--accent); border-color:var(--accent);}
+
+  #saveStatus{font-size:12px; color:#e9dcc3; margin-left:6px;}
+
+  .plans-container{display:flex; flex-direction:column; gap:28px;}
+
+  .lesson-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 22px 22px;
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+    position:relative;
+    margin-bottom: 30px;
+  }
+  .lesson-card-header{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:12px; flex-wrap:wrap; gap:8px;
+  }
+  .lesson-card-header .tag{
+    background:var(--primary); color:#fff; padding:4px 12px; border-radius:20px; font-size:13px; font-weight:600;
+  }
+  .card-actions{display:flex; gap:8px;}
+  .card-actions button{padding:6px 12px; font-size:13px;}
+
+  .lp-title-row{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:12px;
+    margin-bottom:12px;
+  }
+  .lp-sub-row{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:12mm;
+    margin-bottom:12px;
+  }
+  .lp-fullwidth{margin-bottom:12px;}
+  
+  textarea{
+    resize:none; 
+    overflow:hidden; 
+    min-height:50px;
+    line-height: 1.4;
+  }
+  .lp-capacity textarea{min-height:60px;}
+
+  table.plan-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:6px;
+    font-size:11.5px;
+  }
+  table.plan-table th, table.plan-table td{
+    border:1px solid var(--border);
+    padding:6px 8px;
+    vertical-align:top;
+  }
+  table.plan-table th{
+    background:#efe2c8;
+    color:var(--primary-dark);
+    font-size:12px;
+  }
+  table.plan-table td textarea{
+    width:100%; 
+    border:none; 
+    background:transparent; 
+    font-size:10.5px;
+    line-height: 1.35;
+    padding:0;
+    margin:0;
+  }
+  table.plan-table td textarea:focus{outline:1px dashed var(--accent);}
+  .stage-cell{
+    background:#faf3e6;
+    font-weight:700;
+    color:var(--primary);
+    text-align:center;
+    width:110px;
+    vertical-align: middle;
+  }
+
+  .resources-row{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px;
+  }
+
+  .signature-row{
+    display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:16px; margin-bottom:15px;
+  }
+  .signature-row .field input{border-bottom:1px solid var(--text); border-top:none; border-left:none; border-right:none; border-radius:0; background:transparent;}
+
+  footer{text-align:center; color:#8a7c66; font-size:12px; margin-top:30px; padding-bottom:20px;}
+  footer a{color: var(--primary); text-decoration: none; font-weight: 600;}
+  footer a:hover{text-decoration: underline;}
+
+  /* ---------- PRINT & PDF STYLES (FIXED TEXT HIDING) ---------- */
+  @media print{
+    @page{ size:A4 landscape; margin:5mm; }
+    body{background:#fff; padding:0; font-size:9.5px;}
+    .toolbar, .card-actions, .screen-footer{display:none !important;}
+    .plans-container{gap:0;}
+    
+    .lesson-card{
+      box-shadow:none; 
+      border:none; 
+      padding:2px 4px; 
+      page-break-inside: avoid;
+      page-break-after: always;
+      margin-bottom: 0;
+      position: relative;
+      height: 98vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .lesson-card:last-child{page-break-after: auto;}
+    
+    .school-info{
+      box-shadow:none; 
+      border:1px solid #333; 
+      padding:8px; 
+      margin-bottom:8px;
+      page-break-after: always;
+    }
+    
+    .print-footer{
+      display: block !important;
+      position: relative;
+      margin-top: 4px;
+      text-align: center;
+      font-size: 9px;
+      color: #444;
+      border-top: 1px solid #bbb;
+      padding-top: 2px;
+    }
+    .print-footer a{
+      color: #1f4b7a;
+      text-decoration: none;
+    }
+
+    textarea{
+      border:none !important; 
+      resize:none !important; 
+      padding:0 !important; 
+      background: transparent !important;
+      overflow: visible !important;
+      height: auto !important;
+      max-height: none !important;
+      font-size: 9.5px !important;
+      line-height: 1.3 !important;
+    }
+    table.plan-table{margin-top:2px;}
+    table.plan-table th, table.plan-table td{
+      padding: 4px 6px !important;
+    }
+    .lp-title-row, .lp-sub-row, .lp-fullwidth, .resources-row{margin-bottom:2px !important;}
+    .signature-row{margin-top:4px !important; margin-bottom:6px !important;}
+
+    body.print-single .lesson-card{display:none !important;}
+    body.print-single .lesson-card.print-target{display:flex !important; page-break-after:auto; height:auto;}
+    body.print-single .school-info{display:block !important; page-break-after:avoid; margin-bottom:10px;}
+  }
+
+  .print-footer{display: none;}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <h1>📘 8th class Lesson Plan Tool - 8th Std English SL Part-1 (Strict 2 Pages)</h1>
+  <span id="saveStatus">Auto-save: Ready</span>
+  <button class="btn-accent" onclick="loadAllLessons()">📑 Load All Chapters</button>
+  <button class="btn-outline" onclick="printAll()">🖨️ Print All (Strict 2 Pages)</button>
+  <button class="btn-danger" onclick="resetToDefault()" style="font-size:12px; padding:6px 10px;">🔄 Reset Default</button>
+</div>
+
+<div class="school-info" id="schoolInfo">
+  <h2>School Information</h2>
+  <div class="info-grid">
+    <div class="field"><label>School Name</label><input type="text" id="schoolName" oninput="saveAll()"></div>
+    <div class="field"><label>Taluk / Block</label><input type="text" id="taluk" oninput="saveAll()"></div>
+    <div class="field"><label>District</label><input type="text" id="district" oninput="saveAll()"></div>
+    <div class="field"><label>Cluster</label><input type="text" id="cluster" oninput="saveAll()"></div>
+    <div class="field"><label>Academic Year</label><input type="text" id="year" value="2026-27" oninput="saveAll()"></div>
+    <div class="field"><label>Class</label><input type="text" id="className" value="8th Standard (IR Class)" oninput="saveAll()"></div>
+    <div class="field"><label>Subject</label><input type="text" id="subject" value="English Second Language Part-1" oninput="saveAll()"></div>
+    <div class="field"><label>Teacher Name</label><input type="text" id="teacherName" oninput="saveAll()"></div>
+  </div>
+</div>
+
+<div class="plans-container" id="plansContainer"></div>
+
+<footer class="screen-footer">
+  SCHOOL RESOURCE CENTER: <a href="https://bilingualmediumschools.blogspot.com/" target="_blank">https://bilingualmediumschools.blogspot.com/</a>
+</footer>
+
+<template id="lessonTemplate">
+  <div class="lesson-card" data-id="">
+    <div class="lesson-card-header">
+      <span class="tag">IR Class Detailed Lesson Plan (Strict 2-Page Format)</span>
+      <div class="card-actions">
+        <button class="btn-light" onclick="printSingle(this)">🖨️ Print This Unit</button>
+        <button class="btn-danger" onclick="deleteCard(this)">🗑️ Remove</button>
+      </div>
+    </div>
+
+    <div class="lp-title-row">
+      <div class="field">
+        <label>Unit / Prose / Poetry Name</label>
+        <select class="f-unitName" onchange="onUnitChange(this); autoResizeAll();" oninput="saveAll()">
+          <option value="Prose 1: A Day in the Ashram">Prose 1: A Day in the Ashram</option>
+          <option value="Poem 1: Beauty">Poem 1: Beauty</option>
+          <option value="Prose 2: Sir C.V. Raman">Prose 2: Sir C.V. Raman</option>
+          <option value="Poem 2: The Little Busy Bee">Poem 2: The Little Busy Bee</option>
+          <option value="Prose 3: Jamaican Fragment">Prose 3: Jamaican Fragment</option>
+          <option value="Poem 3: No Men Are Foreign">Poem 3: No Men Are Foreign</option>
+          <option value="Prose 4: The Boy Who Asked for More">Prose 4: The Boy Who Asked for More</option>
+          <option value="Poem 4: For a Five Year Old">Poem 4: For a Five Year Old</option>
+        </select>
+      </div>
+      <div class="field"><label>Type</label>
+        <select class="f-genre" oninput="saveAll()">
+          <option value="Prose">Prose</option>
+          <option value="Poem">Poem</option>
+          <option value="Supplementary">Supplementary</option>
+        </select>
+      </div>
+      <div class="field"><label>Domain</label>
+        <select class="f-field" oninput="saveAll()">
+          <option>LSRW & Critical Thinking</option>
+          <option>Advanced Grammar & Vocabulary</option>
+        </select>
+      </div>
+      <div class="field"><label>Date</label><input type="date" class="f-date" oninput="saveAll()"></div>
+    </div>
+
+    <div class="lp-sub-row">
+      <div class="field"><label>Resource / Source</label><input type="text" class="f-author" value="8th English SL Textbook Part-1" oninput="saveAll()"></div>
+      <div class="field"><label>Page Number</label><input type="text" class="f-pageno" value="1-60" oninput="saveAll()"></div>
+      <div class="field"><label>Teaching Hours</label><input type="text" class="f-hours" value="8" oninput="saveAll()"></div>
+    </div>
+
+    <div class="field lp-fullwidth lp-capacity">
+      <label>Learning Competency / Extended Outcomes (IR Class Focus)</label>
+      <textarea class="f-capacity" oninput="autoResize(this); saveAll();"></textarea>
+    </div>
+
+    <table class="plan-table">
+      <thead>
+        <tr>
+          <th>Stage (5Es)</th>
+          <th>Key Concepts & Extended IR Content</th>
+          <th>Facilitating Activities</th>
+          <th>Teaching Aids / Resources</th>
+          <th>Assessment Questions</th>
+          <th>Teacher's Self-Reflection</th>
+        </tr>
+      </thead>
+      <tbody class="stageBody"></tbody>
+    </table>
+
+    <div class="resources-row">
+      <div class="field"><label>Grammar & Advanced Vocabulary Focus</label><textarea class="f-grammar" oninput="autoResize(this); saveAll();"></textarea></div>
+      <div class="field"><label>Extended Activity / Project Work / ICT Integration</label><textarea class="f-project" oninput="autoResize(this); saveAll();"></textarea></div>
+    </div>
+
+    <div class="signature-row">
+      <div class="field"><label>Teacher's Signature</label><input type="text" class="f-teacherSign" oninput="saveAll()"></div>
+      <div class="field"><label>Headmaster's Signature</label><input type="text" class="f-hmSign" oninput="saveAll()"></div>
+    </div>
+
+    <div class="print-footer">
+      SCHOOL RESOURCE CENTER: <a href="https://bilingualmediumschools.blogspot.com/" target="_blank">https://bilingualmediumschools.blogspot.com/</a>
+    </div>
+  </div>
+</template>
+
+<script>
+const LESSON_DATABASE = {
+  "Prose 1: A Day in the Ashram": {
+    genre: "Prose", field: "LSRW & Critical Thinking", author: "8th English SL Textbook Part-1", pageno: "1-12", hours: "8",
+    capacity: "Enhanced reading fluency, deep text comprehension, critical analysis of Gandhian ashram life, and advanced vocabulary mastery tailored for 8th standard IR classroom dynamics.",
+    grammar: "Articles, phrasing, and simple/compound sentence structures.",
+    project: "Create a descriptive pictorial chart highlighting self-reliance and community living principles.",
+    stages: [
+      {desc: "Engage: IR Activity - Display archival photographs of Sabarmati or Shantiniketan ashrams. Conduct a structured brainstorming session on simple living and high thinking.", activity: "Interactive think-pair-share session on community discipline and nature harmony.", material: "Archival photos, audio clips of morning ashram prayers", eval: "What does simple living and high thinking mean in modern times?", reflect: ""},
+      {desc: "Explore: Multi-tiered guided reading including choral reading for support learners and silent independent reading with comprehension logs for advanced students.", activity: "Paragraph-wise jigsaw reading with peer vocabulary decoding logs.", material: "Textbook, vocabulary glossary chart", eval: "What was the daily routine followed by residents in the ashram?", reflect: ""},
+      {desc: "Explain: Detailed teacher-led breakdown of Gandhian philosophy, historical context, sentence structuring, and direct article rule explanations.", activity: "Whiteboard modeling of complex sentence structures and article usages.", material: "Blackboard, marker pens, digital projector", eval: "Identify three examples of article usage from the opening paragraph.", reflect: ""},
+      {desc: "Expand: Advanced cognitive tasks including character motivation analysis, alternative lifestyle drafting, and structured collaborative group debates.", activity: "Drafting and presenting a reflection journal entry on ashram discipline.", material: "Writing pads, chart papers, colored pens", eval: "How does ashram discipline foster mental peace and self-reliance?", reflect: ""},
+      {desc: "Evaluate: Comprehensive multi-level assessment comprising spelling dictation, structural grammar check, and short analytical paragraph writing.", activity: "Independent worksheet completion and peer review rubric exchange.", material: "Structured assessment sheets, rubric guides", eval: "Can students accurately summarize the core spirit of ashram life?", reflect: "___"}
+    ]
+  },
+  "Poem 1: Beauty": {
+    genre: "Poem", field: "LSRW & Critical Thinking", author: "8th English SL Textbook Part-1", pageno: "13-16", hours: "6",
+    capacity: "Deep poetic appreciation, mastery of rhyming schemes, identification of subtle natural imagery, and expressive recitation skills for IR learners.",
+    grammar: "Adjectives of quality, descriptive phrasing, and poetic metaphors.",
+    project: "Design an illustrated gratitude journal capturing everyday moments of beauty.",
+    stages: [
+      {desc: "Engage: IR Activity - Show high-definition photo slides of sunrise, a working farmer, and a smiling child. Elicit sensory words describing inner and outer beauty.", activity: "Sensory word association web creation on blackboard.", material: "Photo slides, color cards, emotion wheel", eval: "Where can true beauty be found in our everyday surroundings?", reflect: ""},
+      {desc: "Explore: Expressive choral recitation emphasizing natural meter, pause points, stress, and poetic intonation across mixed-ability student pairs.", activity: "Paired echo reading focusing on tone modulation and vocal projection.", material: "Poetry cards, textbook", eval: "What examples of beauty are observed during daytime and night?", reflect: ""},
+      {desc: "Explain: In-depth exploration of E-Yeh-Shure's poetic imagery, adjective identification, and structural analysis of verse patterns.", activity: "Board mapping of adjectives and poetic metaphors.", material: "Blackboard, colored chalks", eval: "Explain how beauty is seen in the sunlight, trees, and birds.", reflect: ""},
+      {desc: "Expand: Advanced creative task - rewriting the poem describing beauty found inside a bustling school classroom.", activity: "Collaborative poetic expansion and imaginative writing circle.", material: "Poetry writing journals, colored pens", eval: "How is beauty manifested in silent deeds and loving actions?", reflect: ""},
+      {desc: "Evaluate: Individual recitation grading based on expression, plus a written worksheet identifying adjectives and rhyming words.", activity: "One-on-one oral recitation test and written grammar diagnostic.", material: "Oral rubric checklist, grammar worksheets", eval: "Can students accurately identify and explain poetic beauty?", reflect: "___"}
+    ]
+  },
+  "Prose 2: Sir C.V. Raman": {
+    genre: "Prose", field: "LSRW & Critical Thinking", author: "8th English SL Textbook Part-1", pageno: "17-30", hours: "8",
+    capacity: "Scientific literacy integration, biographical text comprehension, appreciation of Indian scientific legacy, and advanced technical vocabulary acquisition.",
+    grammar: "Active and passive voice, scientific terminology, and relative clauses.",
+    project: "Create an infographic timeline of Sir C.V. Raman's scientific discoveries leading to the Nobel Prize.",
+    stages: [
+      {desc: "Engage: IR Activity - Conduct a simple light refraction prism experiment in class. Discuss how curiosity drives scientific breakthroughs.", activity: "Prism light scattering demonstration and discussion circle.", material: "Glass prism, torch light, white screen", eval: "Why is the sky blue and the sea blue? How do we find out?", reflect: ""},
+      {desc: "Explore: Biographical text reading with text feature analysis (scientific milestones, awards, glossaries).", activity: "Scientific inquiry reading with biographical timeline mapping in pairs.", material: "Textbook science section, historical charts", eval: "What major discovery earned Sir C.V. Raman the Nobel Prize?", reflect: ""},
+      {desc: "Explain: Systematic teacher explanation of physics principles behind the Raman Effect, active/passive voice transformation, and relative clauses.", activity: "Step-by-step flowchart drawing and voice transformation on blackboard.", material: "Blackboard, rule charts", eval: "Convert into passive voice: 'Raman discovered a fundamental law of light scattering.'", reflect: ""},
+      {desc: "Expand: Cross-curricular science extension discussing Indian scientific heritage, perseverance, and dedication to research.", activity: "Science biography presentation and Q&A session.", material: "Poster boards, biographical infographics", eval: "What qualities made Sir C.V. Raman an exceptional scientist and mentor?", reflect: ""},
+      {desc: "Evaluate: Science-English integrated written assessment testing biographical comprehension, voice grammar, and technical vocabulary.", activity: "Biographical comprehension test and grammar worksheet.", material: "Test papers, science evaluation rubrics", eval: "Can students accurately explain the significance of the Raman Effect?", reflect: "___"}
+    ]
+  },
+  "Poem 2: The Little Busy Bee": {
+    genre: "Poem", field: "LSRW & Critical Thinking", author: "8th English SL Textbook Part-1", pageno: "31-35", hours: "6",
+    capacity: "Inculcating industrious work ethics, moral responsibility, poetic rhythm analysis, and expressive recitation.",
+    grammar: "Imperative sentences, rhyming couplets, and moral vocabulary.",
+    project: "Design a motivational classroom chart illustrating the value of hard work and time management.",
+    stages: [
+      {desc: "Engage: IR Activity - Discuss Isaac Watts' famous moral poem and the value of industrious habits in daily student life.", activity: "Work ethic reflection circle and time management brainstorming.", material: "Motivational quotes, whiteboard", eval: "Why is idleness discouraged while purposeful work is praised?", reflect: ""},
+      {desc: "Explore: Emotive paired reading of the poem with special emphasis on cheerful vocal tone and moral lesson delivery.", activity: "Paired reading with sentiment analysis and highlight markers.", material: "Poetry books, highlighters", eval: "How does the little busy bee utilize every shining hour?", reflect: ""},
+      {desc: "Explain: Detailed literary analysis of didactic verse structures, moral persuasion in poetry, and grammar rules for imperative phrasing.", activity: "Grammar workshop on imperative sentences using bee work ethics.", material: "Blackboard, imperative sentence flashcards", eval: "Construct two rules for diligent study using imperative verbs.", reflect: ""},
+      {desc: "Expand: Argumentative writing task - drafting a short essay on why diligence and purposeful activity lead to success.", activity: "Drafting short essays in collaborative writing pairs.", material: "Essay formatting guides, stationery", eval: "How can constant useful work prevent negative habits?", reflect: ""},
+      {desc: "Evaluate: Recitation expression test and imperative sentence grammar diagnostic worksheet.", activity: "Expressive oral grading and grammar application test.", material: "Evaluation rubric, worksheet packets", eval: "Can students properly employ imperative verbs in moral guidelines?", reflect: "___"}
+    ]
+  },
+  "Prose 3: Jamaican Fragment": {
+    genre: "Prose", field: "LSRW & Critical Thinking", author: "8th English SL Textbook Part-1", pageno: "36-47", hours: "8",
+    capacity: "Advanced narrative comprehension, analysis of racial equality, psychological observation of children's play, and advanced vocabulary mastery.",
+    grammar: "Degrees of comparison, conjunctions, and narrative paragraph structure.",
+    project: "Write a reflective essay on the innocence of childhood transcending racial and social barriers.",
+    stages: [
+      {desc: "Engage: IR Activity - Present a scenario of children playing harmoniously across diverse backgrounds. Discuss how children judge people purely by character.", activity: "Childhood equality discussion and reflection circle.", material: "Diversity prompt cards, whiteboard", eval: "What can adults learn from the pure innocence of playing children?", reflect: ""},
+      {desc: "Explore: Guided reading of A.L. Hendricks' narrative focusing on character observations, garden settings, and subtle moral insights.", activity: "Paragraph-wise jigsaw reading with peer comprehension logs.", material: "Textbook, character analysis charts", eval: "What unusual sight in the Jamaican garden caught the narrator's attention?", reflect: ""},
+      {desc: "Explain: Comprehensive literary breakdown of narrative observation, sociological themes, and degrees of comparison grammar rules.", activity: "Adjective gradation chart creation on blackboard.", material: "Blackboard, gradation flashcards", eval: "Give comparative and superlative forms of 'white', 'black', and 'equal'.", reflect: ""},
+      {desc: "Expand: Critical thinking debate - examining how societal prejudice is learned rather than innate in human beings.", activity: "Structured classroom debate on equality and human nature.", material: "Debate topic guidelines, timer", eval: "How did the two boys playing in the garden shatter racial assumptions?", reflect: ""},
+      {desc: "Evaluate: Comprehensive written assessment covering story analysis, sociological reflection, and degrees of comparison grammar.", activity: "Structured test completion and teacher-led review session.", material: "Assessment booklets, answer keys", eval: "Can students correctly transform adjectives across all three degrees?", reflect: "___"}
+    ]
+  },
+  "Poem 3: No Men Are Foreign": {
+    genre: "Poem", field: "LSRW & Critical Thinking", author: "8th English SL Textbook Part-1", pageno: "48-52", hours: "6",
+    capacity: "Inculcating global brotherhood, universal peace, anti-war sentiment, and mastery of free verse recitation.",
+    grammar: "Negative prefixes (un-, in-, dis-) and universal vocabulary.",
+    project: "Create a 'Global Peace' poster featuring multilingual symbols of unity and James Kirkup's poetic lines.",
+    stages: [
+      {desc: "Engage: IR Activity - Listen to international peace anthems. Discuss how humanity shares common earth, air, sun, and water regardless of borders.", activity: "Global unity reflection circle and map exploration.", material: "World map, peace anthem audio", eval: "Are there truly any foreign countries or alien human beings on earth?", reflect: ""},
+      {desc: "Explore: Solemn, inspiring choral reading of James Kirkup's poem focusing on steady cadence, gravitas, and universal brotherhood conviction.", activity: "Synchronized stanza reading with vocal emphasis on peace themes.", material: "Poetry text, rhythm guides", eval: "What common physical elements do all people on earth share?", reflect: ""},
+      {desc: "Explain: In-depth literary breakdown of universal pacifism, negative prefix word building (un-, in-, dis-), and anti-war rhetoric.", activity: "Board mapping of negative prefixes and global unity metaphors.", material: "Blackboard, colored chalks", eval: "Form antonyms using negative prefixes for 'aware', 'armed', and 'united'.", reflect: ""},
+      {desc: "Expand: Philosophical writing task - drafting a manifesto for global harmony and international friendship.", activity: "Manifesto drafting and peer reflection exchange.", material: "Stationery, manifesto drafting guides", eval: "Why does the poet argue that waging war defiles our own human earth?", reflect: ""},
+      {desc: "Evaluate: Recitation assessment evaluating grave inspirational tone, plus a written grammar test on negative prefix application.", activity: "Oral delivery grading and prefix writing test.", material: "Oral rubric, grammar test papers", eval: "Can students correctly construct and explain anti-war poetic themes?", reflect: "___"}
+    ]
+  },
+  "Prose 4: The Boy Who Asked for More": {
+    genre: "Prose", field: "LSRW & Critical Thinking", author: "8th English SL Textbook Part-1", pageno: "53-65", hours: "8",
+    capacity: "Classic Victorian literature comprehension, social critique of workhouse conditions, Dickensian character analysis, and advanced vocabulary mastery.",
+    grammar: "Reported speech, question tags, and emotive narrative phrasing.",
+    project: "Create an illustrated character study of Oliver Twist and the workhouse conditions in 19th-century England.",
+    stages: [
+      {desc: "Engage: IR Activity - Discuss historical accounts of child poverty and institutional neglect during the Victorian era. Introduce Charles Dickens' social mission.", activity: "Victorian social history brainstorming and discussion circle.", material: "Historical backdrop slides, whiteboard", eval: "How did literature expose social injustices during the 19th century?", reflect: ""},
+      {desc: "Explore: Sustained silent reading of the adapted Dickens narrative followed by jigsaw expert group plotting sessions.", activity: "Plot mapping and dramatic tension tracking across workhouse scenes.", material: "Textbook prose section, mapping grids", eval: "What courageous act makes Oliver Twist infamous among the workhouse masters?", reflect: ""},
+      {desc: "Explain: Detailed breakdown of Dickensian social critique, emotive language, and grammar rules for reported speech and question tags.", activity: "Direct to indirect speech and question tag drilling on blackboard.", material: "Blackboard, grammar rule charts", eval: "Add a question tag: 'Oliver was hungry, _________?'", reflect: ""},
+      {desc: "Expand: Collaborative problem-solving task - analyzing children's rights laws past and present, designing a child welfare charter.", activity: "Child welfare charter drafting and presentation simulation.", material: "Charter templates, marker boards", eval: "How does Oliver's cry for 'more' symbolize a universal human plea for dignity?", reflect: ""},
+      {desc: "Evaluate: Written comprehension test covering plot details, vocabulary nuances, and reported speech grammar mastery.", activity: "Comprehensive test completion and peer evaluation.", material: "Test booklets, answer keys", eval: "Can students correctly convert dialogues into reported speech?", reflect: "___"}
+    ]
+  },
+  "Poem 4: For a Five Year Old": {
+    genre: "Poem", field: "LSRW & Critical Thinking", author: "8th English SL Textbook Part-1", pageno: "66-70", hours: "6",
+    capacity: "Appreciation of gentle irony, childhood innocence, adult-child perspectives, and expressive recitation.",
+    grammar: "Irony, dialogue markers, and narrative verse structures.",
+    project: "Write a short narrative poem capturing a humorous misunderstanding between an adult and a child.",
+    stages: [
+      {desc: "Engage: IR Activity - Share funny childhood misunderstandings where children took fairy tales or adult figures literally. Discuss innocence.", activity: "Childhood memory sharing circle and laughter reflection.", material: "Humorous anecdote prompts, whiteboard", eval: "How do young children interpret adult sayings and fairy tales literally?", reflect: ""},
+      {desc: "Explore: Expressive paired reading of Fleur Adcock's poem focusing on conversational tone, gentle irony, and dramatic timing.", activity: "Paired reading with tone tracking (serious adult vs literal child).", material: "Poetry books, highlighters", eval: "What creature did the child expect to find in the garden and why?", reflect: ""},
+      {desc: "Explain: Literary breakdown of gentle irony, narrative verse style, and conversational dialogue markers in poetry.", activity: "Board mapping of ironic dialogue and adult-child perspective contrasts.", material: "Blackboard, marker pens", eval: "Explain the gentle irony underlying the conclusion of the poem.", reflect: ""},
+      {desc: "Expand: Creative writing task - composing a humorous four-stanza poem about a literal-minded child exploring nature.", activity: "Individual and collaborative narrative verse composition.", material: "Poetry drafting notebooks, rhyming dictionaries", eval: "Why must adults communicate carefully around impressionable young children?", reflect: ""},
+      {desc: "Evaluate: Recitation assessment focusing on conversational irony, alongside a written comprehension test on poetic perspective.", activity: "Oral delivery grading and written comprehension diagnostic.", material: "Oral rubric, comprehension test papers", eval: "Can students successfully identify and explain irony in poetic text?", reflect: "___"}
+    ]
+  }
+};
+
+const STAGES = ["Engage","Explore","Explain","Expand","Evaluate"];
+const STORAGE_KEY = "english_8th_std_ir_class_v1";
+let idCounter = 0;
+
+function autoResize(textarea) {
+  textarea.style.height = 'auto';
+  textarea.style.height = (textarea.scrollHeight + 2) + 'px';
+}
+
+function autoResizeAll() {
+  setTimeout(() => {
+    document.querySelectorAll('textarea').forEach(ta => autoResize(ta));
+  }, 50);
+}
+
+function buildStageRows(existingRows){
+  let rows = "";
+  STAGES.forEach((st, i)=>{
+    const d = (existingRows && existingRows[i]) ? existingRows[i] : {desc:"",activity:"",material:"",eval:"",reflect:""};
+    rows += `<tr data-stage="${st}">
+      <td class="stage-cell">${st}</td>
+      <td><textarea class="stg-desc" oninput="autoResize(this); saveAll();">${d.desc || ""}</textarea></td>
+      <td><textarea class="stg-activity" oninput="autoResize(this); saveAll();">${d.activity || ""}</textarea></td>
+      <td><textarea class="stg-material" oninput="autoResize(this); saveAll();">${d.material || ""}</textarea></td>
+      <td><textarea class="stg-eval" oninput="autoResize(this); saveAll();">${d.eval || ""}</textarea></td>
+      <td><textarea class="stg-reflect" oninput="autoResize(this); saveAll();">${d.reflect || ""}</textarea></td>
+    </tr>`;
+  });
+  return rows;
+}
+
+function onUnitChange(selectEl){
+  const card = selectEl.closest('.lesson-card');
+  const unitName = selectEl.value;
+  const lessonInfo = LESSON_DATABASE[unitName];
+  if(lessonInfo){
+    card.querySelector('.f-genre').value = lessonInfo.genre;
+    card.querySelector('.f-field').value = lessonInfo.field;
+    card.querySelector('.f-author').value = lessonInfo.author;
+    card.querySelector('.f-pageno').value = lessonInfo.pageno;
+    card.querySelector('.f-hours').value = lessonInfo.hours;
+    card.querySelector('.f-capacity').value = lessonInfo.capacity;
+    card.querySelector('.f-grammar').value = lessonInfo.grammar;
+    card.querySelector('.f-project').value = lessonInfo.project;
+    
+    const tbody = card.querySelector('.stageBody');
+    tbody.innerHTML = buildStageRows(lessonInfo.stages);
+    autoResizeAll();
+  }
+  saveAll();
+}
+
+function addLessonCard(unitKey = null, data = null){
+  const container = document.getElementById('plansContainer');
+  const tpl = document.getElementById('lessonTemplate');
+  const clone = tpl.content.cloneNode(true);
+  const card = clone.querySelector('.lesson-card');
+  idCounter++;
+  card.dataset.id = "card_" + Date.now() + "_" + idCounter;
+
+  container.appendChild(clone);
+  const added = container.lastElementChild;
+  const unitSelect = added.querySelector('.f-unitName');
+
+  if(data){
+    unitSelect.value = data.unitName || "Prose 1: A Day in the Ashram";
+    added.querySelector('.f-genre').value = data.genre || "Prose";
+    added.querySelector('.f-field').value = data.field || "LSRW & Critical Thinking";
+    added.querySelector('.f-date').value = data.date || "";
+    added.querySelector('.f-author').value = data.author || "";
+    added.querySelector('.f-pageno').value = data.pageno || "";
+    added.querySelector('.f-hours').value = data.hours || "8";
+    added.querySelector('.f-capacity').value = data.capacity || "";
+    added.querySelector('.f-grammar').value = data.grammar || "";
+    added.querySelector('.f-project').value = data.project || "";
+    added.querySelector('.f-teacherSign').value = data.teacherSign || "";
+    added.querySelector('.f-hmSign').value = data.hmSign || "";
+
+    const tbody = added.querySelector('.stageBody');
+    tbody.innerHTML = buildStageRows(data.stages);
+  } else if(unitKey) {
+    unitSelect.value = unitKey;
+    onUnitChange(unitSelect);
+  } else {
+    unitSelect.value = "Prose 1: A Day in the Ashram";
+    onUnitChange(unitSelect);
+  }
+  autoResizeAll();
+  saveAll();
+  return added;
+}
+
+function deleteCard(btn){
+  if(!confirm("Are you sure you want to remove this lesson plan?")) return;
+  const card = btn.closest('.lesson-card');
+  card.remove();
+  saveAll();
+}
+
+function printSingle(btn){
+  const card = btn.closest('.lesson-card');
+  document.querySelectorAll('.lesson-card').forEach(c=>c.classList.remove('print-target'));
+  card.classList.add('print-target');
+  document.body.classList.add('print-single');
+  autoResizeAll();
+  window.print();
+  setTimeout(()=>{
+    document.body.classList.remove('print-single');
+    card.classList.remove('print-target');
+  }, 500);
+}
+
+function printAll(){
+  const keys = Object.keys(LESSON_DATABASE);
+  const container = document.getElementById('plansContainer');
+  container.innerHTML = "";
+  keys.forEach(key => {
+    addLessonCard(key);
+  });
+  
+  document.body.classList.remove('print-single');
+  document.querySelectorAll('.lesson-card').forEach(c=>c.classList.remove('print-target'));
+  autoResizeAll();
+  setTimeout(() => {
+    window.print();
+  }, 300);
+}
+
+function loadAllLessons(){
+  const keys = Object.keys(LESSON_DATABASE);
+  const container = document.getElementById('plansContainer');
+  container.innerHTML = "";
+  keys.forEach(key => {
+    addLessonCard(key);
+  });
+  autoResizeAll();
+}
+
+function collectData(){
+  const school = {
+    schoolName: val('schoolName'), taluk: val('taluk'), district: val('district'),
+    cluster: val('cluster'), year: val('year'), className: val('className'),
+    subject: val('subject'), teacherName: val('teacherName')
+  };
+  const cards = [];
+  document.querySelectorAll('.lesson-card').forEach(card=>{
+    const stages = [];
+    card.querySelectorAll('.stageBody tr').forEach(tr=>{
+      stages.push({
+        desc: tr.querySelector('.stg-desc').value,
+        activity: tr.querySelector('.stg-activity').value,
+        material: tr.querySelector('.stg-material').value,
+        eval: tr.querySelector('.stg-eval').value,
+        reflect: tr.querySelector('.stg-reflect').value
+      });
+    });
+    cards.push({
+      unitName: card.querySelector('.f-unitName').value,
+      genre: card.querySelector('.f-genre').value,
+      field: card.querySelector('.f-field').value,
+      date: card.querySelector('.f-date').value,
+      author: card.querySelector('.f-author').value,
+      pageno: card.querySelector('.f-pageno').value,
+      hours: card.querySelector('.f-hours').value,
+      capacity: card.querySelector('.f-capacity').value,
+      grammar: card.querySelector('.f-grammar').value,
+      project: card.querySelector('.f-project').value,
+      teacherSign: card.querySelector('.f-teacherSign').value,
+      hmSign: card.querySelector('.f-hmSign').value,
+      stages: stages
+    });
+  });
+  return {school, cards};
+}
+function val(id){ const el = document.getElementById(id); return el ? el.value : ""; }
+
+let saveTimer = null;
+function saveAll(){
+  const status = document.getElementById('saveStatus');
+  status.textContent = "Saving...";
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+      status.textContent = "✔ Auto-saved (" + new Date().toLocaleTimeString() + ")";
+    }catch(e){
+      status.textContent = "⚠ Save failed";
+    }
+  }, 400);
+}
+
+function resetToDefault(){
+  if(confirm("Reset all lesson plans to default?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    loadAll();
+  }
+}
+
+function loadAll(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  let data = null;
+  
+  if(raw){
+    try{
+      data = JSON.parse(raw);
+    }catch(e){
+      console.error(e);
+    }
+  }
+
+  if(data && data.school){
+    Object.keys(data.school).forEach(k=>{
+      const el = document.getElementById(k);
+      if(el) el.value = data.school[k] || "";
+    });
+  } else {
+    document.getElementById('className').value = "8th Standard";
+    document.getElementById('subject').value = "English";
+    document.getElementById('year').value = "2026-27";
+  }
+  
+  const container = document.getElementById('plansContainer');
+  container.innerHTML = "";
+  
+  if(data && data.cards && data.cards.length){
+    data.cards.forEach(c=>addLessonCard(null, c));
+  } else {
+    addLessonCard();
+  }
+  autoResizeAll();
+}
+
+window.addEventListener('DOMContentLoaded', loadAll);
+window.addEventListener('load', autoResizeAll);
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <!-- ಇದು ಮೊಬೈಲ್‌ನಲ್ಲಿಯೂ ಡೆಸ್ಕ್‌ಟಾಪ್ ವ್ಯೂ ಬರುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ -->
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <title>ನಿಮ್ಮ ಪೇಜ್ ಶೀರ್ಷಿಕೆ</title>
+</head>
+
+
+
+
+
+
+
+
+
+
+
+<style>
+@media print{
+  .no-print{
+    display:none !important;
+  }
+}
+</style>
+
+<div class="no-print" style="text-align:center;margin:15px 0;">
+  <a href="https://bilingualmediumschools.blogspot.com/2026/04/home-page.html"
+     target="_blank"
+     style="display:inline-block;
+            background:#1565c0;
+            color:#fff;
+            text-decoration:none;
+            padding:10px 18px;
+            border-radius:8px;
+            font-weight:bold;
+            font-size:16px;">
+<br> ರಚನೆ: ಮನೋಹರ್ ಆರ್‌ ಕೆ.ಜಿ.ಎಫ್<br>
+    🌐 School Resource Centre – Click Here to Visit
+  </a>
+</div>
+
